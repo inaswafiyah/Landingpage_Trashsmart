@@ -1,0 +1,958 @@
+.logo-left {
+  margin-left: 0;
+  margin-right: 10px;
+  object-fit: contain;
+}
+
+.navbar {
+  z-index: 1050;
+  position: relative;
+  box-shadow: none !important; // Tambahan: pastikan navbar tidak punya bayangan
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.navbar-nav .nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: #000 !important; // warna default hitam
+
+  &:hover {
+    color: darken(#000, 20%);
+  }
+
+  &.active,
+  &:focus,
+  &:active {
+    color: #0d6efd !important; // warna biru saat link diklik/fokus
+  }
+}
+
+.navbar-collapse {
+  background-color: #fff;
+  padding: 1rem;
+  box-shadow: none; // Dihilangkan bayangannya
+}
+
+.custom-toggler {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  z-index: 1051;
+  transition: all 0.3s ease;
+
+  &:focus,
+  &:active {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .toggler-icon,
+  .toggler-icon::before,
+  .toggler-icon::after {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #000;
+    position: absolute;
+    transition: all 0.3s ease;
+    content: '';
+    left: 0;
+  }
+
+  .toggler-icon {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .toggler-icon::before {
+    top: -8px;
+  }
+
+  .toggler-icon::after {
+    top: 8px;
+  }
+
+  &.active .toggler-icon {
+    background-color: transparent;
+  }
+
+  &.active .toggler-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+
+  &.active .toggler-icon::after {
+    transform: rotate(-45deg);
+    top: 0;
+  }
+
+  &:hover .toggler-icon::before,
+  &:hover .toggler-icon::after {
+    background-color: #fbd26a;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-light .navbar-nav .nav-link {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    box-shadow: none; // Tambahan: hilangkan shadow juga di responsif
+  }
+
+  .custom-toggler {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-light .navbar-nav .nav-link {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+//   section 1
+// Variables
+$primary-color: #0A7C36;
+$white: #ffffff;
+$black: #000000;
+$font-family: 'Inter', sans-serif;
+
+// Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+}
+
+// Hero Section
+.hero-section {
+  background-color: $primary-color;
+  min-height: 427px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.text-container {
+  width: 45%;
+  color: $white;
+  z-index: 10;
+  padding-left: 2rem;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  background-color: $black;
+  color: $white;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  width: fit-content;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+.play-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+}
+
+.download-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.small-text {
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.big-text {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.image-container {
+  width: 55%;
+  height: 600px;
+  position: relative;
+}
+
+.semi-circle-image {
+  position: absolute;
+  top: 0;
+  right: -1px; /* Extend slightly beyond container to avoid any gaps */
+  height: 100%;
+  width: calc(100% + 1px); /* Add 1px to ensure full coverage */
+  overflow: hidden;
+  
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: $primary-color;
+    border-radius: 0 0 0 100%;
+    z-index: 1;
+  }
+}
+
+
+
+.trash-bins {
+  width: 110%; /* Make image slightly larger than container to ensure full coverage */
+  height: 100%;
+  object-fit: cover;
+  object-position: center right; /* Position image to show more of the right side */
+  position: relative;
+  z-index: 0;
+  right: -10px; /* Push image to the right edge */
+}
+
+.sdg-logo {
+  position: absolute;
+  top: 40px; /* Middle position for large screens */
+  right: 5%;
+  width: 95px;
+  height: auto;
+  z-index: 2;
+}
+
+// Responsive
+@media (max-width: 991px) {
+  .hero-content {
+    flex-direction: row; // Keep row layout even in responsive mode
+  }
+  
+  .text-container {
+    width: 45%;
+    padding-left: 1rem;
+  }
+  
+  .image-container {
+    width: 55%;
+    height: 500px;
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  .sdg-logo {
+    width: 60px;
+    right: 30%;
+    top: 80px; /* Position higher for medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .text-container {
+    padding-left: 1rem;
+  }
+  
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  
+  .hero-description {
+    font-size: 0.9rem;
+  }
+  
+  .download-btn {
+    padding: 0.6rem 1.2rem;
+  }
+  
+  .image-container {
+    height: 450px;
+  }
+  
+  .sdg-logo {
+    right: 35%;
+    width: 55px;
+    top: 100px; /* Position higher for smaller screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .text-container {
+    width: 42%;
+    padding-left: 0.75rem;
+  }
+  
+  .image-container {
+    width: 58%;
+    height: 400px;
+  }
+  
+  .hero-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-description {
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+    br {
+      display: none;
+    }
+  }
+  
+  .download-btn {
+    padding: 0.5rem 1rem;
+  }
+  
+  .small-text {
+    font-size: 0.6rem;
+  }
+  
+  .big-text {
+    font-size: 0.8rem;
+  }
+  
+  .sdg-logo {
+    width: 45px;
+    top: 15px; /* Position even higher for mobile screens */
+    right: 5%;
+  }
+}
+// Styling untuk container tombol download
+.download-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+  }
+  
+  // Styling untuk tombol download
+  .download-btn {
+    display: flex;
+    align-items: center;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    min-width: 180px;
+    height: 52px;
+    transition: all 0.3s ease;
+  }
+  
+  .download-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+  
+  // Styling untuk icon
+  .play-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    object-fit: contain;
+  }
+  
+  // Styling untuk teks download
+  .download-text {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .small-text {
+    font-size: 12px;
+    line-height: 14px;
+  }
+  
+  .big-text {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 22px;
+  }
+  
+  // Media queries untuk responsif
+  @media (max-width: 480px) {
+    .download-btn {
+      min-width: 150px;
+      padding: 8px 12px;
+    }
+    
+    .small-text {
+      font-size: 10px;
+    }
+    
+    .big-text {
+      font-size: 16px;
+    }
+  }
+
+  .bold-text {
+  font-weight: 700;
+  font-size: 1.25rem;  // tambah ukuran sedikit dari 1.1rem
+  line-height: 1.4;
+}
+
+.download-btn-yellow {
+  display: inline-block;
+  background-color: #FFDD00;
+  color: #000000;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;       // pastikan ini buat bold
+  font-size: 1.1rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+// Responsif
+@media (max-width: 768px) {
+  .bold-text {
+    font-size: 0.9rem;
+  }
+
+  .download-btn-yellow {
+    padding: 10px 20px;
+    font-size: 1rem;
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bold-text {
+    font-size: 1.05rem;
+  }
+
+  .download-btn-yellow {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    min-width: 120px;
+  }
+}
+
+
+// tentang kami
+
+$green-color: #17863D;
+
+.tentang-kami-section {
+  background-color: #FFFF;
+  height:660px;
+  
+
+  .green-card {
+    background-color: $green-color;
+    border-radius: 1rem;
+    padding-left: 6pc;
+
+    .green-title {
+      font-size: 2rem;
+
+      @media (max-width: 768px) {
+        font-size: 1.6rem;
+      }
+    }
+
+    .green-hashtag {
+      font-size: 1.25rem;
+
+      @media (max-width: 768px) {
+        font-size: 1rem;
+      }
+    }
+
+    .green-image o {
+      height: 460px;
+      width: auto;
+      object-fit: contain;
+
+      @media (max-width: 768px) {
+        height: 320px;
+      }
+    }
+  }
+
+  .left-content {
+    padding-left: 110px;
+
+    // ➕ Tambahan padding di layar besar
+    @media (min-width: 1200px) {
+      padding-left: 180px;
+    }
+
+    @media (max-width: 768px) {
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  .konten-kanan-title {
+    font-size: 1.7rem;
+    line-height: 1.5;
+
+    @media (max-width: 768px) {
+      font-size: 1.8rem;
+    }
+  }
+
+  .konten-kanan-text {
+    font-size: 1.3rem;
+    line-height: 1.8;
+
+    @media (max-width: 768px) {
+      font-size: 1.05rem;
+    }
+  }
+
+  .btn-green {
+    background-color: $green-color;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: darken($green-color, 10%);
+      color: #fff;
+    }
+  }
+}
+  
+// donasi
+.donasi-section {
+  background-color: #F5F5F5;
+  margin-top: 100px; // jarak default, sesuaikan angka ini
+
+  @media (max-width: 768px) {
+    margin-top: 250px; // tambah jarak di layar kecil supaya gak tabrakan
+  }
+
+  .fw-bold {
+    font-size: 2rem;
+    margin-top: 40px;  // kamu bisa sesuaikan angkanya
+  }
+
+  .kategori-box {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+    padding: 40px 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .kategori-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    &:hover {
+      background-color: #f8f9fa;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// layanan
+
+.layanan-section {
+  background-color: #F5F5F5;
+
+  .layanan-card {
+    background-color: #17863D;
+    border-radius: 16px;
+    border: none;
+  }
+
+  .layanan-icon {
+    width: 56px;
+    height: 56px;
+    margin-right: 20px;
+  }
+
+  h5 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+// bank sampah
+
+$green: #17863D;
+
+.bank-sampah-section {
+  background-color: #F5F5F5;
+
+  .bank-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+    transition: 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-img-top {
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-dark-green {
+      background-color: $green;
+      color: #fff;
+      border: none;
+      padding: 6px 16px;
+      font-weight: 500;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: darken($green, 8%);
+      }
+    }
+  }
+}
+
+
+  // edukasi
+  .edukasi-section {
+    background-color: #d6e9dd; // ✅ Hijau muda
+    padding: 5rem 0;
+    
+  
+    .container {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      
+  
+      .title {
+        font-weight: bold;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        margin-top: 10px; 
+      }
+  
+      .subtitle {
+        font-size: 1.25rem;
+        color: #333;
+        margin-bottom: 5rem; // ✅ Jarak subtitle ke card lebih jauh
+        line-height: 1.6;
+      }
+  
+      .card-edukasi {
+        background: #fffef8; // ✅ Ganti jadi putih tulang
+        border-radius: 12px;
+        padding: 2.9rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        text-align: left;
+        margin-bottom: 7rem;
+  
+        .card-content {
+          display: flex;
+          align-items: center;
+          gap: 2rem;
+  
+          .image {
+            flex-shrink: 0;
+            img {
+              width: 150px;
+              height: auto;
+            }
+          }
+  
+          .text {
+            h5 {
+              font-weight: bold;
+              font-size: 1.25rem;
+              margin-bottom: 1rem;
+            }
+            p {
+              margin: 0;
+              padding-bottom: 10px;
+              font-size: 1.2rem;
+              color: #333;
+              line-height: 1.6;
+            }
+          }
+        }
+      }
+    }
+  
+    @media (max-width: 768px) {
+      .card-edukasi {
+        .card-content {
+          flex-direction: column;
+          text-align: center;
+  
+          .text {
+            margin-top: 1rem;
+            h5 {
+              margin-top: 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+    
+ // dokumentasi
+ .dokumentasi-section {
+  background-color: #ffffff;
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+
+  .daun {
+    position: absolute;
+    width: 200px; // Ukuran daunnya
+    height: auto;
+    z-index: 0;
+    opacity: 1;
+  }
+
+  .daun-kiri {
+    top: 0;
+    left: 0;
+  }
+
+  .daun-kanan {
+    top: 0;
+    right: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2; // Pastikan konten di atas daun
+  }
+
+  .section-title {
+  padding-top: 60px; /* dari 30px jadi 60px */
+  font-weight: bold;
+  font-size: 2rem;
+  margin-bottom: 5rem;
+  color: #333;
+}
+
+  .img-wrapper {
+    padding-top: 30px;
+    overflow: hidden;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+
+    img {
+      width: 85%;
+      height: 80%;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.03);
+      }
+    }
+  }
+}
+
+// footer
+.footer-section {
+  background-color: #FFFF;
+  // margin-top: 100px;
+
+  a {
+    text-decoration: none;
+    color: #000;
+  }
+
+  .footer-desc {
+    color: #17863D;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .social-icons {
+    a {
+      display: inline-block;
+
+      img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .kontak-list {
+    li {
+      font-size: 0.95rem;
+      color: #000;
+
+      img {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  .footer-bottom {
+    background-color: #17863D;
+    color: #fff;
+  }
+
+  // Atur padding dan alignment untuk desktop
+  .footer-col-1 {
+    padding-left: 80px;
+  }
+  .footer-col-2,
+  .footer-col-3 {
+    padding-left: 120px;
+  }
+
+  // Responsive: Layar kecil, semua kolom padding kecil dan text rata kiri
+  @media (max-width: 768px) {
+  /* Paksa semua kolom footer */
+  #Kontak .row > div {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+    text-align: left !important;
+    margin-left: 30px !important;
+  }
+
+  /* Paksa semua isi dalam kolom supaya rata kiri */
+  #Kontak .row > div * {
+    text-align: left !important;
+  }
+
+  /* List dalam kolom */
+  #Kontak ul {
+    padding-left: 30px !important;
+    margin-left: 90px !important;
+    list-style-position: inside !important;
+  }
+
+  #Kontak ul li a {
+    text-align: 60px !important;
+  }
+}
+}
+
+  // Button ke atas
+  .scroll-to-top {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    border: none;  
+    border-radius: 48%;
+    z-index: 999;
+    width: 40px; 
+    height: 40px; 
+  
+    img {
+      display: block;
+      width: 40px; 
+      height: 40px;     
+    }
+   
+    &.show {
+      opacity: 1;
+      visibility: visible;      
+    }
+  }
